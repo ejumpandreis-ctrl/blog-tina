@@ -1,0 +1,33 @@
+---
+title: Cum să construiești un blog cu Next.js
+excerpt: Un ghid practic pentru a crea un blog performant cu Next.js 14 și App Router.
+date: 2024-01-15T00:00:00.000Z
+category: Tech
+---
+
+## Next.js 14 și App Router
+
+Next.js 14 aduce **App Router** ca metodă principală de rutare, oferind:
+
+- Server Components implicit
+- Streaming și Suspense
+- Layouts nested
+- Loading și Error states built-in
+
+### Structura unui proiect
+
+```
+app/
+  layout.tsx      ← layout global
+  page.tsx        ← homepage
+  blog/
+    page.tsx      ← lista articole
+    [slug]/
+      page.tsx    ← articol individual
+```
+
+### TinaCMS + Git
+
+Cel mai tare lucru la TinaCMS: **conținutul tău stă în Git**. Fiecare articol e un fișier `.mdx` în repo. Poți edita din browser sau direct din cod.
+
+Happy coding! 🚀
