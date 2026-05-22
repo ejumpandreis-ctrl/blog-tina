@@ -1,0 +1,15 @@
+fragment PostParts on Post {
+  __typename
+  title
+  excerpt
+  date
+  coverImage
+  category
+  body
+}
+
+fragment PageParts on Page {
+  __typename
+  title
+  body
+}
