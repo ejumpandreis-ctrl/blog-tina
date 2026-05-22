@@ -1,89 +1,58 @@
 // tina/config.ts
 import { defineConfig } from "tinacms";
 var config_default = defineConfig({
-  branch: process.env.GITHUB_BRANCH || process.env.VERCEL_GIT_COMMIT_REF || process.env.HEAD || "main",
-  clientId: process.env.NEXT_PUBLIC_TINA_CLIENT_ID,
-  token: process.env.TINA_TOKEN,
+  branch: "main",
+  clientId: null,
+  token: null,
+  media: {
+    tina: {
+      publicFolder: "public",
+      mediaRoot: "uploads"
+    }
+  },
   build: {
     outputFolder: "admin",
     publicFolder: "public"
   },
-  media: {
-    tina: {
-      mediaRoot: "uploads",
-      publicFolder: "public"
-    }
-  },
   schema: {
     collections: [
       {
-        name: "post",
-        label: "Blog Posts",
+        name: "posts",
+        label: "Articole",
         path: "content/posts",
         format: "mdx",
-        ui: {
-          defaultItem: {
-            title: "New Post",
-            date: (/* @__PURE__ */ new Date()).toISOString()
-          }
-        },
         fields: [
           {
             type: "string",
             name: "title",
-            label: "Title",
+            label: "Titlu",
             isTitle: true,
             required: true
           },
           {
             type: "string",
             name: "excerpt",
-            label: "Excerpt",
-            ui: {
-              component: "textarea"
-            }
+            label: "Excerpt"
           },
           {
             type: "datetime",
             name: "date",
-            label: "Date"
+            label: "Data"
           },
           {
             type: "image",
-            name: "coverImage",
-            label: "Cover Image"
+            name: "image",
+            label: "Imagine"
           },
           {
             type: "string",
             name: "category",
-            label: "Category",
-            options: ["Tech", "Design", "Life", "Travel", "Other"]
+            label: "Categorie"
           },
           {
             type: "rich-text",
             name: "body",
-            label: "Body",
-            isBody: true
-          }
-        ]
-      },
-      {
-        name: "page",
-        label: "Pages",
-        path: "content/pages",
-        format: "mdx",
-        fields: [
-          {
-            type: "string",
-            name: "title",
-            label: "Title",
-            isTitle: true,
-            required: true
-          },
-          {
-            type: "rich-text",
-            name: "body",
-            label: "Body",
+            label: "Con\u021Binut",
             isBody: true
           }
         ]

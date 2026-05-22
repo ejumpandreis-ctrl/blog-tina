@@ -54,15 +54,12 @@ type Query {
   collections: [Collection!]!
   node(id: String): Node!
   document(collection: String, relativePath: String): DocumentNode!
-  post(relativePath: String): Post!
-  postConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: PostFilter): PostConnection!
-  page(relativePath: String): Page!
-  pageConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: PageFilter): PageConnection!
+  posts(relativePath: String): Posts!
+  postsConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: PostsFilter): PostsConnection!
 }
 
 input DocumentFilter {
-  post: PostFilter
-  page: PageFilter
+  posts: PostsFilter
 }
 
 type DocumentConnectionEdges {
@@ -88,13 +85,13 @@ type Collection {
   documents(before: String, after: String, first: Float, last: Float, sort: String, filter: DocumentFilter, folder: String): DocumentConnection!
 }
 
-union DocumentNode = Post | Page | Folder
+union DocumentNode = Posts | Folder
 
-type Post implements Node & Document {
+type Posts implements Node & Document {
   title: String!
   excerpt: String
   date: String
-  coverImage: String
+  image: String
   category: String
   body: JSON
   id: ID!
@@ -130,48 +127,24 @@ input RichTextFilter {
   exists: Boolean
 }
 
-input PostFilter {
+input PostsFilter {
   title: StringFilter
   excerpt: StringFilter
   date: DatetimeFilter
-  coverImage: ImageFilter
+  image: ImageFilter
   category: StringFilter
   body: RichTextFilter
 }
 
-type PostConnectionEdges {
+type PostsConnectionEdges {
   cursor: String!
-  node: Post
+  node: Posts
 }
 
-type PostConnection implements Connection {
+type PostsConnection implements Connection {
   pageInfo: PageInfo!
   totalCount: Float!
-  edges: [PostConnectionEdges]
-}
-
-type Page implements Node & Document {
-  title: String!
-  body: JSON
-  id: ID!
-  _sys: SystemInfo!
-  _values: JSON!
-}
-
-input PageFilter {
-  title: StringFilter
-  body: RichTextFilter
-}
-
-type PageConnectionEdges {
-  cursor: String!
-  node: Page
-}
-
-type PageConnection implements Connection {
-  pageInfo: PageInfo!
-  totalCount: Float!
-  edges: [PageConnectionEdges]
+  edges: [PostsConnectionEdges]
 }
 
 type Mutation {
@@ -180,34 +153,25 @@ type Mutation {
   deleteDocument(collection: String, relativePath: String!): DocumentNode!
   createDocument(collection: String, relativePath: String!, params: DocumentMutation!): DocumentNode!
   createFolder(collection: String, relativePath: String!): DocumentNode!
-  updatePost(relativePath: String!, params: PostMutation!): Post!
-  createPost(relativePath: String!, params: PostMutation!): Post!
-  updatePage(relativePath: String!, params: PageMutation!): Page!
-  createPage(relativePath: String!, params: PageMutation!): Page!
+  updatePosts(relativePath: String!, params: PostsMutation!): Posts!
+  createPosts(relativePath: String!, params: PostsMutation!): Posts!
 }
 
 input DocumentUpdateMutation {
-  post: PostMutation
-  page: PageMutation
+  posts: PostsMutation
   relativePath: String
 }
 
 input DocumentMutation {
-  post: PostMutation
-  page: PageMutation
+  posts: PostsMutation
 }
 
-input PostMutation {
+input PostsMutation {
   title: String
   excerpt: String
   date: String
-  coverImage: String
+  image: String
   category: String
-  body: JSON
-}
-
-input PageMutation {
-  title: String
   body: JSON
 }
 

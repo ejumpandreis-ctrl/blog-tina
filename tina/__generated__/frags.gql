@@ -1,15 +1,9 @@
-fragment PostParts on Post {
+fragment PostsParts on Posts {
   __typename
   title
   excerpt
   date
-  coverImage
+  image
   category
-  body
-}
-
-fragment PageParts on Page {
-  __typename
-  title
   body
 }
