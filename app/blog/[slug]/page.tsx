@@ -1,16 +1,46 @@
 import Link from "next/link";
-import databaseClient from "@/tina/__generated__/databaseClient";
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
 import { notFound } from "next/navigation";
 
+// Funcție pentru a obține toate articolele (pentru generateStaticParams)
+export async function generateStaticParams() {
+  const postsDir = path.join(process.cwd(), "content/posts");
+  
+  if (!fs.existsSync(postsDir)) {
+    return [];
+  }
+  
+  const files = fs.readdirSync(postsDir);
+  
+  return files
+    .filter((file) => file.endsWith(".mdx"))
+    .map((file) => ({
+      slug: file.replace(".mdx", ""),
+    }));
+}
+
+// Funcție pentru a obține un articol după slug
 async function getPost(slug: string) {
-  try {
-    const postResponse = await databaseClient.queries.post({
-      relativePath: `${slug}.mdx`,
-    });
-    return postResponse.data.post;
-  } catch (error) {
+  const filePath = path.join(process.cwd(), "content/posts", `${slug}.mdx`);
+  
+  if (!fs.existsSync(filePath)) {
     return null;
   }
+  
+  const fileContent = fs.readFileSync(filePath, "utf-8");
+  const { data, content } = matter(fileContent);
+  
+  return {
+    slug,
+    title: data.title || "Fără titlu",
+    excerpt: data.excerpt || "",
+    date: data.date || "",
+    category: data.category || "",
+    image: data.image || "",
+    content,
+  };
 }
 
 export default async function BlogPostPage({ params }: { params: { slug: string } }) {

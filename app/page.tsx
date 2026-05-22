@@ -1,16 +1,38 @@
 import Link from "next/link";
-import databaseClient from "@/tina/__generated__/databaseClient";
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
 
 export const revalidate = 30;
 
 async function getPosts() {
-  try {
-    const postsResponse = await databaseClient.queries.postConnection();
-    return postsResponse.data.postConnection.edges ?? [];
-  } catch (error) {
-    console.error("Eroare la încărcarea articolelor:", error);
+  const postsDir = path.join(process.cwd(), "content/posts");
+  
+  if (!fs.existsSync(postsDir)) {
     return [];
   }
+  
+  const files = fs.readdirSync(postsDir);
+  
+  const posts = files
+    .filter((file) => file.endsWith(".mdx"))
+    .map((file) => {
+      const filePath = path.join(postsDir, file);
+      const fileContent = fs.readFileSync(filePath, "utf-8");
+      const { data } = matter(fileContent);
+      
+      return {
+        slug: file.replace(".mdx", ""),
+        title: data.title || "Fără titlu",
+        excerpt: data.excerpt || "",
+        date: data.date || "",
+        category: data.category || "",
+        image: data.image || "",
+      };
+    })
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  
+  return posts;
 }
 
 export default async function HomePage() {
