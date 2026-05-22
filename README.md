@@ -12,6 +12,10 @@ Blog modern creat cu **Next.js 14** + **TinaCMS**, deployat pe **Vercel**.
 
 ## Setup local
 
+1.  Clonează repository-ul
+2.  Instalează dependențele: `npm install`
+3.  Creează un fișier `.env.local` în rădăcina proiectului cu următoarele variabile (le iei de pe TinaCloud):
+
 ```bash
 npm install
 npm run dev
