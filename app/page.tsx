@@ -185,14 +185,7 @@ export default async function HomePage() {
                         transition: "all 0.2s",
                         cursor: "pointer",
                       }}
-                      onMouseEnter={(e) => {
-                        (e.currentTarget as HTMLElement).style.paddingLeft =
-                          "1rem";
-                      }}
-                      onMouseLeave={(e) => {
-                        (e.currentTarget as HTMLElement).style.paddingLeft =
-                          "0";
-                      }}
+                   
                     >
                       <div>
                         <div
