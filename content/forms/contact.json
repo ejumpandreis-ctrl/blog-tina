@@ -1,0 +1,12 @@
+{
+  "name": "Contact",
+  "recipient": "contact@example.com",
+  "subject": "Mesaj nou de pe site",
+  "mailgunDomain": "",
+  "mailgunApiUrl": "https://api.mailgun.net/v3",
+  "fields": [
+    { "name": "name", "label": "Nume", "type": "text", "required": true },
+    { "name": "email", "label": "Email", "type": "email", "required": true },
+    { "name": "message", "label": "Mesaj", "type": "textarea", "required": true }
+  ]
+}

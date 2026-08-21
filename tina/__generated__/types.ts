@@ -82,6 +82,14 @@ export type Query = {
   collections: Array<Collection>;
   node: Node;
   document: DocumentNode;
+  settings: Settings;
+  settingsConnection: SettingsConnection;
+  pages: Pages;
+  pagesConnection: PagesConnection;
+  drafts: Drafts;
+  draftsConnection: DraftsConnection;
+  forms: Forms;
+  formsConnection: FormsConnection;
   posts: Posts;
   postsConnection: PostsConnection;
 };
@@ -108,6 +116,66 @@ export type QueryDocumentArgs = {
 };
 
 
+export type QuerySettingsArgs = {
+  relativePath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QuerySettingsConnectionArgs = {
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<SettingsFilter>;
+};
+
+
+export type QueryPagesArgs = {
+  relativePath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryPagesConnectionArgs = {
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<PagesFilter>;
+};
+
+
+export type QueryDraftsArgs = {
+  relativePath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryDraftsConnectionArgs = {
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<DraftsFilter>;
+};
+
+
+export type QueryFormsArgs = {
+  relativePath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryFormsConnectionArgs = {
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<FormsFilter>;
+};
+
+
 export type QueryPostsArgs = {
   relativePath?: InputMaybe<Scalars['String']['input']>;
 };
@@ -123,6 +191,10 @@ export type QueryPostsConnectionArgs = {
 };
 
 export type DocumentFilter = {
+  settings?: InputMaybe<SettingsFilter>;
+  pages?: InputMaybe<PagesFilter>;
+  drafts?: InputMaybe<DraftsFilter>;
+  forms?: InputMaybe<FormsFilter>;
   posts?: InputMaybe<PostsFilter>;
 };
 
@@ -163,16 +235,38 @@ export type CollectionDocumentsArgs = {
   folder?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type DocumentNode = Posts | Folder;
+export type DocumentNode = Settings | Pages | Drafts | Forms | Posts | Folder;
 
-export type Posts = Node & Document & {
-  __typename?: 'Posts';
-  title: Scalars['String']['output'];
-  excerpt?: Maybe<Scalars['String']['output']>;
-  date?: Maybe<Scalars['String']['output']>;
-  image?: Maybe<Scalars['String']['output']>;
-  category?: Maybe<Scalars['String']['output']>;
-  body?: Maybe<Scalars['JSON']['output']>;
+export type SettingsHeaderMenu = {
+  __typename?: 'SettingsHeaderMenu';
+  label: Scalars['String']['output'];
+  href: Scalars['String']['output'];
+};
+
+export type SettingsHeader = {
+  __typename?: 'SettingsHeader';
+  siteName: Scalars['String']['output'];
+  logo?: Maybe<Scalars['String']['output']>;
+  menu?: Maybe<Array<Maybe<SettingsHeaderMenu>>>;
+};
+
+export type SettingsFooterLinks = {
+  __typename?: 'SettingsFooterLinks';
+  label?: Maybe<Scalars['String']['output']>;
+  href?: Maybe<Scalars['String']['output']>;
+};
+
+export type SettingsFooter = {
+  __typename?: 'SettingsFooter';
+  copyright?: Maybe<Scalars['String']['output']>;
+  text?: Maybe<Scalars['String']['output']>;
+  links?: Maybe<Array<Maybe<SettingsFooterLinks>>>;
+};
+
+export type Settings = Node & Document & {
+  __typename?: 'Settings';
+  header?: Maybe<SettingsHeader>;
+  footer?: Maybe<SettingsFooter>;
   id: Scalars['ID']['output'];
   _sys: SystemInfo;
   _values: Scalars['JSON']['output'];
@@ -185,19 +279,175 @@ export type StringFilter = {
   in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
-export type DatetimeFilter = {
-  after?: InputMaybe<Scalars['String']['input']>;
-  before?: InputMaybe<Scalars['String']['input']>;
-  eq?: InputMaybe<Scalars['String']['input']>;
-  exists?: InputMaybe<Scalars['Boolean']['input']>;
-  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
 export type ImageFilter = {
   startsWith?: InputMaybe<Scalars['String']['input']>;
   eq?: InputMaybe<Scalars['String']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
   in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type SettingsHeaderMenuFilter = {
+  label?: InputMaybe<StringFilter>;
+  href?: InputMaybe<StringFilter>;
+};
+
+export type SettingsHeaderFilter = {
+  siteName?: InputMaybe<StringFilter>;
+  logo?: InputMaybe<ImageFilter>;
+  menu?: InputMaybe<SettingsHeaderMenuFilter>;
+};
+
+export type SettingsFooterLinksFilter = {
+  label?: InputMaybe<StringFilter>;
+  href?: InputMaybe<StringFilter>;
+};
+
+export type SettingsFooterFilter = {
+  copyright?: InputMaybe<StringFilter>;
+  text?: InputMaybe<StringFilter>;
+  links?: InputMaybe<SettingsFooterLinksFilter>;
+};
+
+export type SettingsFilter = {
+  header?: InputMaybe<SettingsHeaderFilter>;
+  footer?: InputMaybe<SettingsFooterFilter>;
+};
+
+export type SettingsConnectionEdges = {
+  __typename?: 'SettingsConnectionEdges';
+  cursor: Scalars['String']['output'];
+  node?: Maybe<Settings>;
+};
+
+export type SettingsConnection = Connection & {
+  __typename?: 'SettingsConnection';
+  pageInfo: PageInfo;
+  totalCount: Scalars['Float']['output'];
+  edges?: Maybe<Array<Maybe<SettingsConnectionEdges>>>;
+};
+
+export type PagesBlocksBanner = {
+  __typename?: 'PagesBlocksBanner';
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  title: Scalars['String']['output'];
+  text?: Maybe<Scalars['String']['output']>;
+  image?: Maybe<Scalars['String']['output']>;
+  buttonLabel?: Maybe<Scalars['String']['output']>;
+  buttonLink?: Maybe<Scalars['String']['output']>;
+};
+
+export type PagesBlocksColumnsItems = {
+  __typename?: 'PagesBlocksColumnsItems';
+  title?: Maybe<Scalars['String']['output']>;
+  text?: Maybe<Scalars['String']['output']>;
+  image?: Maybe<Scalars['String']['output']>;
+  linkLabel?: Maybe<Scalars['String']['output']>;
+  link?: Maybe<Scalars['String']['output']>;
+};
+
+export type PagesBlocksColumns = {
+  __typename?: 'PagesBlocksColumns';
+  title: Scalars['String']['output'];
+  columns?: Maybe<Scalars['Float']['output']>;
+  items?: Maybe<Array<Maybe<PagesBlocksColumnsItems>>>;
+};
+
+export type PagesBlocksSliderSlides = {
+  __typename?: 'PagesBlocksSliderSlides';
+  title?: Maybe<Scalars['String']['output']>;
+  text?: Maybe<Scalars['String']['output']>;
+  image?: Maybe<Scalars['String']['output']>;
+  link?: Maybe<Scalars['String']['output']>;
+};
+
+export type PagesBlocksSlider = {
+  __typename?: 'PagesBlocksSlider';
+  title: Scalars['String']['output'];
+  slides?: Maybe<Array<Maybe<PagesBlocksSliderSlides>>>;
+};
+
+export type PagesBlocksContactForm = {
+  __typename?: 'PagesBlocksContactForm';
+  title: Scalars['String']['output'];
+  intro?: Maybe<Scalars['String']['output']>;
+  form: Scalars['String']['output'];
+};
+
+export type PagesBlocksRichText = {
+  __typename?: 'PagesBlocksRichText';
+  content?: Maybe<Scalars['JSON']['output']>;
+};
+
+export type PagesBlocks = PagesBlocksBanner | PagesBlocksColumns | PagesBlocksSlider | PagesBlocksContactForm | PagesBlocksRichText;
+
+export type Pages = Node & Document & {
+  __typename?: 'Pages';
+  viewAction?: Maybe<Scalars['String']['output']>;
+  title: Scalars['String']['output'];
+  slug: Scalars['String']['output'];
+  published?: Maybe<Scalars['Boolean']['output']>;
+  excerpt?: Maybe<Scalars['String']['output']>;
+  blocks?: Maybe<Array<Maybe<PagesBlocks>>>;
+  body?: Maybe<Scalars['JSON']['output']>;
+  id: Scalars['ID']['output'];
+  _sys: SystemInfo;
+  _values: Scalars['JSON']['output'];
+};
+
+export type BooleanFilter = {
+  eq?: InputMaybe<Scalars['Boolean']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type PagesBlocksBannerFilter = {
+  eyebrow?: InputMaybe<StringFilter>;
+  title?: InputMaybe<StringFilter>;
+  text?: InputMaybe<StringFilter>;
+  image?: InputMaybe<ImageFilter>;
+  buttonLabel?: InputMaybe<StringFilter>;
+  buttonLink?: InputMaybe<StringFilter>;
+};
+
+export type NumberFilter = {
+  lt?: InputMaybe<Scalars['Float']['input']>;
+  lte?: InputMaybe<Scalars['Float']['input']>;
+  gte?: InputMaybe<Scalars['Float']['input']>;
+  gt?: InputMaybe<Scalars['Float']['input']>;
+  eq?: InputMaybe<Scalars['Float']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+};
+
+export type PagesBlocksColumnsItemsFilter = {
+  title?: InputMaybe<StringFilter>;
+  text?: InputMaybe<StringFilter>;
+  image?: InputMaybe<ImageFilter>;
+  linkLabel?: InputMaybe<StringFilter>;
+  link?: InputMaybe<StringFilter>;
+};
+
+export type PagesBlocksColumnsFilter = {
+  title?: InputMaybe<StringFilter>;
+  columns?: InputMaybe<NumberFilter>;
+  items?: InputMaybe<PagesBlocksColumnsItemsFilter>;
+};
+
+export type PagesBlocksSliderSlidesFilter = {
+  title?: InputMaybe<StringFilter>;
+  text?: InputMaybe<StringFilter>;
+  image?: InputMaybe<ImageFilter>;
+  link?: InputMaybe<StringFilter>;
+};
+
+export type PagesBlocksSliderFilter = {
+  title?: InputMaybe<StringFilter>;
+  slides?: InputMaybe<PagesBlocksSliderSlidesFilter>;
+};
+
+export type PagesBlocksContactFormFilter = {
+  title?: InputMaybe<StringFilter>;
+  intro?: InputMaybe<StringFilter>;
+  form?: InputMaybe<StringFilter>;
 };
 
 export type RichTextFilter = {
@@ -206,12 +456,266 @@ export type RichTextFilter = {
   exists?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
+export type PagesBlocksRichTextFilter = {
+  content?: InputMaybe<RichTextFilter>;
+};
+
+export type PagesBlocksFilter = {
+  banner?: InputMaybe<PagesBlocksBannerFilter>;
+  columns?: InputMaybe<PagesBlocksColumnsFilter>;
+  slider?: InputMaybe<PagesBlocksSliderFilter>;
+  contactForm?: InputMaybe<PagesBlocksContactFormFilter>;
+  richText?: InputMaybe<PagesBlocksRichTextFilter>;
+};
+
+export type PagesFilter = {
+  viewAction?: InputMaybe<StringFilter>;
+  title?: InputMaybe<StringFilter>;
+  slug?: InputMaybe<StringFilter>;
+  published?: InputMaybe<BooleanFilter>;
+  excerpt?: InputMaybe<StringFilter>;
+  blocks?: InputMaybe<PagesBlocksFilter>;
+  body?: InputMaybe<RichTextFilter>;
+};
+
+export type PagesConnectionEdges = {
+  __typename?: 'PagesConnectionEdges';
+  cursor: Scalars['String']['output'];
+  node?: Maybe<Pages>;
+};
+
+export type PagesConnection = Connection & {
+  __typename?: 'PagesConnection';
+  pageInfo: PageInfo;
+  totalCount: Scalars['Float']['output'];
+  edges?: Maybe<Array<Maybe<PagesConnectionEdges>>>;
+};
+
+export type DraftsBlocksBanner = {
+  __typename?: 'DraftsBlocksBanner';
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  title: Scalars['String']['output'];
+  text?: Maybe<Scalars['String']['output']>;
+  image?: Maybe<Scalars['String']['output']>;
+  buttonLabel?: Maybe<Scalars['String']['output']>;
+  buttonLink?: Maybe<Scalars['String']['output']>;
+};
+
+export type DraftsBlocksColumnsItems = {
+  __typename?: 'DraftsBlocksColumnsItems';
+  title?: Maybe<Scalars['String']['output']>;
+  text?: Maybe<Scalars['String']['output']>;
+  image?: Maybe<Scalars['String']['output']>;
+  linkLabel?: Maybe<Scalars['String']['output']>;
+  link?: Maybe<Scalars['String']['output']>;
+};
+
+export type DraftsBlocksColumns = {
+  __typename?: 'DraftsBlocksColumns';
+  title: Scalars['String']['output'];
+  columns?: Maybe<Scalars['Float']['output']>;
+  items?: Maybe<Array<Maybe<DraftsBlocksColumnsItems>>>;
+};
+
+export type DraftsBlocksSliderSlides = {
+  __typename?: 'DraftsBlocksSliderSlides';
+  title?: Maybe<Scalars['String']['output']>;
+  text?: Maybe<Scalars['String']['output']>;
+  image?: Maybe<Scalars['String']['output']>;
+  link?: Maybe<Scalars['String']['output']>;
+};
+
+export type DraftsBlocksSlider = {
+  __typename?: 'DraftsBlocksSlider';
+  title: Scalars['String']['output'];
+  slides?: Maybe<Array<Maybe<DraftsBlocksSliderSlides>>>;
+};
+
+export type DraftsBlocksContactForm = {
+  __typename?: 'DraftsBlocksContactForm';
+  title: Scalars['String']['output'];
+  intro?: Maybe<Scalars['String']['output']>;
+  form: Scalars['String']['output'];
+};
+
+export type DraftsBlocksRichText = {
+  __typename?: 'DraftsBlocksRichText';
+  content?: Maybe<Scalars['JSON']['output']>;
+};
+
+export type DraftsBlocks = DraftsBlocksBanner | DraftsBlocksColumns | DraftsBlocksSlider | DraftsBlocksContactForm | DraftsBlocksRichText;
+
+export type Drafts = Node & Document & {
+  __typename?: 'Drafts';
+  previewAction?: Maybe<Scalars['String']['output']>;
+  title: Scalars['String']['output'];
+  slug: Scalars['String']['output'];
+  published?: Maybe<Scalars['Boolean']['output']>;
+  excerpt?: Maybe<Scalars['String']['output']>;
+  blocks?: Maybe<Array<Maybe<DraftsBlocks>>>;
+  body?: Maybe<Scalars['JSON']['output']>;
+  id: Scalars['ID']['output'];
+  _sys: SystemInfo;
+  _values: Scalars['JSON']['output'];
+};
+
+export type DraftsBlocksBannerFilter = {
+  eyebrow?: InputMaybe<StringFilter>;
+  title?: InputMaybe<StringFilter>;
+  text?: InputMaybe<StringFilter>;
+  image?: InputMaybe<ImageFilter>;
+  buttonLabel?: InputMaybe<StringFilter>;
+  buttonLink?: InputMaybe<StringFilter>;
+};
+
+export type DraftsBlocksColumnsItemsFilter = {
+  title?: InputMaybe<StringFilter>;
+  text?: InputMaybe<StringFilter>;
+  image?: InputMaybe<ImageFilter>;
+  linkLabel?: InputMaybe<StringFilter>;
+  link?: InputMaybe<StringFilter>;
+};
+
+export type DraftsBlocksColumnsFilter = {
+  title?: InputMaybe<StringFilter>;
+  columns?: InputMaybe<NumberFilter>;
+  items?: InputMaybe<DraftsBlocksColumnsItemsFilter>;
+};
+
+export type DraftsBlocksSliderSlidesFilter = {
+  title?: InputMaybe<StringFilter>;
+  text?: InputMaybe<StringFilter>;
+  image?: InputMaybe<ImageFilter>;
+  link?: InputMaybe<StringFilter>;
+};
+
+export type DraftsBlocksSliderFilter = {
+  title?: InputMaybe<StringFilter>;
+  slides?: InputMaybe<DraftsBlocksSliderSlidesFilter>;
+};
+
+export type DraftsBlocksContactFormFilter = {
+  title?: InputMaybe<StringFilter>;
+  intro?: InputMaybe<StringFilter>;
+  form?: InputMaybe<StringFilter>;
+};
+
+export type DraftsBlocksRichTextFilter = {
+  content?: InputMaybe<RichTextFilter>;
+};
+
+export type DraftsBlocksFilter = {
+  banner?: InputMaybe<DraftsBlocksBannerFilter>;
+  columns?: InputMaybe<DraftsBlocksColumnsFilter>;
+  slider?: InputMaybe<DraftsBlocksSliderFilter>;
+  contactForm?: InputMaybe<DraftsBlocksContactFormFilter>;
+  richText?: InputMaybe<DraftsBlocksRichTextFilter>;
+};
+
+export type DraftsFilter = {
+  previewAction?: InputMaybe<StringFilter>;
+  title?: InputMaybe<StringFilter>;
+  slug?: InputMaybe<StringFilter>;
+  published?: InputMaybe<BooleanFilter>;
+  excerpt?: InputMaybe<StringFilter>;
+  blocks?: InputMaybe<DraftsBlocksFilter>;
+  body?: InputMaybe<RichTextFilter>;
+};
+
+export type DraftsConnectionEdges = {
+  __typename?: 'DraftsConnectionEdges';
+  cursor: Scalars['String']['output'];
+  node?: Maybe<Drafts>;
+};
+
+export type DraftsConnection = Connection & {
+  __typename?: 'DraftsConnection';
+  pageInfo: PageInfo;
+  totalCount: Scalars['Float']['output'];
+  edges?: Maybe<Array<Maybe<DraftsConnectionEdges>>>;
+};
+
+export type FormsFields = {
+  __typename?: 'FormsFields';
+  name: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  type?: Maybe<Scalars['String']['output']>;
+  required?: Maybe<Scalars['Boolean']['output']>;
+};
+
+export type Forms = Node & Document & {
+  __typename?: 'Forms';
+  name: Scalars['String']['output'];
+  recipient: Scalars['String']['output'];
+  subject?: Maybe<Scalars['String']['output']>;
+  mailgunDomain?: Maybe<Scalars['String']['output']>;
+  mailgunApiUrl?: Maybe<Scalars['String']['output']>;
+  fields?: Maybe<Array<Maybe<FormsFields>>>;
+  id: Scalars['ID']['output'];
+  _sys: SystemInfo;
+  _values: Scalars['JSON']['output'];
+};
+
+export type FormsFieldsFilter = {
+  name?: InputMaybe<StringFilter>;
+  label?: InputMaybe<StringFilter>;
+  type?: InputMaybe<StringFilter>;
+  required?: InputMaybe<BooleanFilter>;
+};
+
+export type FormsFilter = {
+  name?: InputMaybe<StringFilter>;
+  recipient?: InputMaybe<StringFilter>;
+  subject?: InputMaybe<StringFilter>;
+  mailgunDomain?: InputMaybe<StringFilter>;
+  mailgunApiUrl?: InputMaybe<StringFilter>;
+  fields?: InputMaybe<FormsFieldsFilter>;
+};
+
+export type FormsConnectionEdges = {
+  __typename?: 'FormsConnectionEdges';
+  cursor: Scalars['String']['output'];
+  node?: Maybe<Forms>;
+};
+
+export type FormsConnection = Connection & {
+  __typename?: 'FormsConnection';
+  pageInfo: PageInfo;
+  totalCount: Scalars['Float']['output'];
+  edges?: Maybe<Array<Maybe<FormsConnectionEdges>>>;
+};
+
+export type Posts = Node & Document & {
+  __typename?: 'Posts';
+  viewAction?: Maybe<Scalars['String']['output']>;
+  title: Scalars['String']['output'];
+  excerpt?: Maybe<Scalars['String']['output']>;
+  date?: Maybe<Scalars['String']['output']>;
+  image?: Maybe<Scalars['String']['output']>;
+  category?: Maybe<Scalars['String']['output']>;
+  published?: Maybe<Scalars['Boolean']['output']>;
+  body?: Maybe<Scalars['JSON']['output']>;
+  id: Scalars['ID']['output'];
+  _sys: SystemInfo;
+  _values: Scalars['JSON']['output'];
+};
+
+export type DatetimeFilter = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  eq?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
 export type PostsFilter = {
+  viewAction?: InputMaybe<StringFilter>;
   title?: InputMaybe<StringFilter>;
   excerpt?: InputMaybe<StringFilter>;
   date?: InputMaybe<DatetimeFilter>;
   image?: InputMaybe<ImageFilter>;
   category?: InputMaybe<StringFilter>;
+  published?: InputMaybe<BooleanFilter>;
   body?: InputMaybe<RichTextFilter>;
 };
 
@@ -235,6 +739,14 @@ export type Mutation = {
   deleteDocument: DocumentNode;
   createDocument: DocumentNode;
   createFolder: DocumentNode;
+  updateSettings: Settings;
+  createSettings: Settings;
+  updatePages: Pages;
+  createPages: Pages;
+  updateDrafts: Drafts;
+  createDrafts: Drafts;
+  updateForms: Forms;
+  createForms: Forms;
   updatePosts: Posts;
   createPosts: Posts;
 };
@@ -273,6 +785,54 @@ export type MutationCreateFolderArgs = {
 };
 
 
+export type MutationUpdateSettingsArgs = {
+  relativePath: Scalars['String']['input'];
+  params: SettingsMutation;
+};
+
+
+export type MutationCreateSettingsArgs = {
+  relativePath: Scalars['String']['input'];
+  params: SettingsMutation;
+};
+
+
+export type MutationUpdatePagesArgs = {
+  relativePath: Scalars['String']['input'];
+  params: PagesMutation;
+};
+
+
+export type MutationCreatePagesArgs = {
+  relativePath: Scalars['String']['input'];
+  params: PagesMutation;
+};
+
+
+export type MutationUpdateDraftsArgs = {
+  relativePath: Scalars['String']['input'];
+  params: DraftsMutation;
+};
+
+
+export type MutationCreateDraftsArgs = {
+  relativePath: Scalars['String']['input'];
+  params: DraftsMutation;
+};
+
+
+export type MutationUpdateFormsArgs = {
+  relativePath: Scalars['String']['input'];
+  params: FormsMutation;
+};
+
+
+export type MutationCreateFormsArgs = {
+  relativePath: Scalars['String']['input'];
+  params: FormsMutation;
+};
+
+
 export type MutationUpdatePostsArgs = {
   relativePath: Scalars['String']['input'];
   params: PostsMutation;
@@ -285,31 +845,294 @@ export type MutationCreatePostsArgs = {
 };
 
 export type DocumentUpdateMutation = {
+  settings?: InputMaybe<SettingsMutation>;
+  pages?: InputMaybe<PagesMutation>;
+  drafts?: InputMaybe<DraftsMutation>;
+  forms?: InputMaybe<FormsMutation>;
   posts?: InputMaybe<PostsMutation>;
   relativePath?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type DocumentMutation = {
+  settings?: InputMaybe<SettingsMutation>;
+  pages?: InputMaybe<PagesMutation>;
+  drafts?: InputMaybe<DraftsMutation>;
+  forms?: InputMaybe<FormsMutation>;
   posts?: InputMaybe<PostsMutation>;
 };
 
+export type SettingsHeaderMenuMutation = {
+  label?: InputMaybe<Scalars['String']['input']>;
+  href?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SettingsHeaderMutation = {
+  siteName?: InputMaybe<Scalars['String']['input']>;
+  logo?: InputMaybe<Scalars['String']['input']>;
+  menu?: InputMaybe<Array<InputMaybe<SettingsHeaderMenuMutation>>>;
+};
+
+export type SettingsFooterLinksMutation = {
+  label?: InputMaybe<Scalars['String']['input']>;
+  href?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SettingsFooterMutation = {
+  copyright?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+  links?: InputMaybe<Array<InputMaybe<SettingsFooterLinksMutation>>>;
+};
+
+export type SettingsMutation = {
+  header?: InputMaybe<SettingsHeaderMutation>;
+  footer?: InputMaybe<SettingsFooterMutation>;
+};
+
+export type PagesBlocksBannerMutation = {
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  buttonLabel?: InputMaybe<Scalars['String']['input']>;
+  buttonLink?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PagesBlocksColumnsItemsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  linkLabel?: InputMaybe<Scalars['String']['input']>;
+  link?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PagesBlocksColumnsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  columns?: InputMaybe<Scalars['Float']['input']>;
+  items?: InputMaybe<Array<InputMaybe<PagesBlocksColumnsItemsMutation>>>;
+};
+
+export type PagesBlocksSliderSlidesMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  link?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PagesBlocksSliderMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  slides?: InputMaybe<Array<InputMaybe<PagesBlocksSliderSlidesMutation>>>;
+};
+
+export type PagesBlocksContactFormMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  intro?: InputMaybe<Scalars['String']['input']>;
+  form?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PagesBlocksRichTextMutation = {
+  content?: InputMaybe<Scalars['JSON']['input']>;
+};
+
+export type PagesBlocksMutation = {
+  banner?: InputMaybe<PagesBlocksBannerMutation>;
+  columns?: InputMaybe<PagesBlocksColumnsMutation>;
+  slider?: InputMaybe<PagesBlocksSliderMutation>;
+  contactForm?: InputMaybe<PagesBlocksContactFormMutation>;
+  richText?: InputMaybe<PagesBlocksRichTextMutation>;
+};
+
+export type PagesMutation = {
+  viewAction?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
+  published?: InputMaybe<Scalars['Boolean']['input']>;
+  excerpt?: InputMaybe<Scalars['String']['input']>;
+  blocks?: InputMaybe<Array<InputMaybe<PagesBlocksMutation>>>;
+  body?: InputMaybe<Scalars['JSON']['input']>;
+};
+
+export type DraftsBlocksBannerMutation = {
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  buttonLabel?: InputMaybe<Scalars['String']['input']>;
+  buttonLink?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type DraftsBlocksColumnsItemsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  linkLabel?: InputMaybe<Scalars['String']['input']>;
+  link?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type DraftsBlocksColumnsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  columns?: InputMaybe<Scalars['Float']['input']>;
+  items?: InputMaybe<Array<InputMaybe<DraftsBlocksColumnsItemsMutation>>>;
+};
+
+export type DraftsBlocksSliderSlidesMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+  image?: InputMaybe<Scalars['String']['input']>;
+  link?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type DraftsBlocksSliderMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  slides?: InputMaybe<Array<InputMaybe<DraftsBlocksSliderSlidesMutation>>>;
+};
+
+export type DraftsBlocksContactFormMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  intro?: InputMaybe<Scalars['String']['input']>;
+  form?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type DraftsBlocksRichTextMutation = {
+  content?: InputMaybe<Scalars['JSON']['input']>;
+};
+
+export type DraftsBlocksMutation = {
+  banner?: InputMaybe<DraftsBlocksBannerMutation>;
+  columns?: InputMaybe<DraftsBlocksColumnsMutation>;
+  slider?: InputMaybe<DraftsBlocksSliderMutation>;
+  contactForm?: InputMaybe<DraftsBlocksContactFormMutation>;
+  richText?: InputMaybe<DraftsBlocksRichTextMutation>;
+};
+
+export type DraftsMutation = {
+  previewAction?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
+  published?: InputMaybe<Scalars['Boolean']['input']>;
+  excerpt?: InputMaybe<Scalars['String']['input']>;
+  blocks?: InputMaybe<Array<InputMaybe<DraftsBlocksMutation>>>;
+  body?: InputMaybe<Scalars['JSON']['input']>;
+};
+
+export type FormsFieldsMutation = {
+  name?: InputMaybe<Scalars['String']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  type?: InputMaybe<Scalars['String']['input']>;
+  required?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type FormsMutation = {
+  name?: InputMaybe<Scalars['String']['input']>;
+  recipient?: InputMaybe<Scalars['String']['input']>;
+  subject?: InputMaybe<Scalars['String']['input']>;
+  mailgunDomain?: InputMaybe<Scalars['String']['input']>;
+  mailgunApiUrl?: InputMaybe<Scalars['String']['input']>;
+  fields?: InputMaybe<Array<InputMaybe<FormsFieldsMutation>>>;
+};
+
 export type PostsMutation = {
+  viewAction?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
   excerpt?: InputMaybe<Scalars['String']['input']>;
   date?: InputMaybe<Scalars['String']['input']>;
   image?: InputMaybe<Scalars['String']['input']>;
   category?: InputMaybe<Scalars['String']['input']>;
+  published?: InputMaybe<Scalars['Boolean']['input']>;
   body?: InputMaybe<Scalars['JSON']['input']>;
 };
 
-export type PostsPartsFragment = { __typename: 'Posts', title: string, excerpt?: string | null, date?: string | null, image?: string | null, category?: string | null, body?: any | null };
+export type SettingsPartsFragment = { __typename: 'Settings', header?: { __typename: 'SettingsHeader', siteName: string, logo?: string | null, menu?: Array<{ __typename: 'SettingsHeaderMenu', label: string, href: string } | null> | null } | null, footer?: { __typename: 'SettingsFooter', copyright?: string | null, text?: string | null, links?: Array<{ __typename: 'SettingsFooterLinks', label?: string | null, href?: string | null } | null> | null } | null };
+
+export type PagesPartsFragment = { __typename: 'Pages', viewAction?: string | null, title: string, slug: string, published?: boolean | null, excerpt?: string | null, body?: any | null, blocks?: Array<{ __typename: 'PagesBlocksBanner', eyebrow?: string | null, title: string, text?: string | null, image?: string | null, buttonLabel?: string | null, buttonLink?: string | null } | { __typename: 'PagesBlocksColumns', title: string, columns?: number | null, items?: Array<{ __typename: 'PagesBlocksColumnsItems', title?: string | null, text?: string | null, image?: string | null, linkLabel?: string | null, link?: string | null } | null> | null } | { __typename: 'PagesBlocksSlider', title: string, slides?: Array<{ __typename: 'PagesBlocksSliderSlides', title?: string | null, text?: string | null, image?: string | null, link?: string | null } | null> | null } | { __typename: 'PagesBlocksContactForm', title: string, intro?: string | null, form: string } | { __typename: 'PagesBlocksRichText', content?: any | null } | null> | null };
+
+export type DraftsPartsFragment = { __typename: 'Drafts', previewAction?: string | null, title: string, slug: string, published?: boolean | null, excerpt?: string | null, body?: any | null, blocks?: Array<{ __typename: 'DraftsBlocksBanner', eyebrow?: string | null, title: string, text?: string | null, image?: string | null, buttonLabel?: string | null, buttonLink?: string | null } | { __typename: 'DraftsBlocksColumns', title: string, columns?: number | null, items?: Array<{ __typename: 'DraftsBlocksColumnsItems', title?: string | null, text?: string | null, image?: string | null, linkLabel?: string | null, link?: string | null } | null> | null } | { __typename: 'DraftsBlocksSlider', title: string, slides?: Array<{ __typename: 'DraftsBlocksSliderSlides', title?: string | null, text?: string | null, image?: string | null, link?: string | null } | null> | null } | { __typename: 'DraftsBlocksContactForm', title: string, intro?: string | null, form: string } | { __typename: 'DraftsBlocksRichText', content?: any | null } | null> | null };
+
+export type FormsPartsFragment = { __typename: 'Forms', name: string, recipient: string, subject?: string | null, mailgunDomain?: string | null, mailgunApiUrl?: string | null, fields?: Array<{ __typename: 'FormsFields', name: string, label: string, type?: string | null, required?: boolean | null } | null> | null };
+
+export type PostsPartsFragment = { __typename: 'Posts', viewAction?: string | null, title: string, excerpt?: string | null, date?: string | null, image?: string | null, category?: string | null, published?: boolean | null, body?: any | null };
+
+export type SettingsQueryVariables = Exact<{
+  relativePath: Scalars['String']['input'];
+}>;
+
+
+export type SettingsQuery = { __typename?: 'Query', settings: { __typename: 'Settings', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, header?: { __typename: 'SettingsHeader', siteName: string, logo?: string | null, menu?: Array<{ __typename: 'SettingsHeaderMenu', label: string, href: string } | null> | null } | null, footer?: { __typename: 'SettingsFooter', copyright?: string | null, text?: string | null, links?: Array<{ __typename: 'SettingsFooterLinks', label?: string | null, href?: string | null } | null> | null } | null } };
+
+export type SettingsConnectionQueryVariables = Exact<{
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<SettingsFilter>;
+}>;
+
+
+export type SettingsConnectionQuery = { __typename?: 'Query', settingsConnection: { __typename?: 'SettingsConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'SettingsConnectionEdges', cursor: string, node?: { __typename: 'Settings', id: string, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, header?: { __typename: 'SettingsHeader', siteName: string, logo?: string | null, menu?: Array<{ __typename: 'SettingsHeaderMenu', label: string, href: string } | null> | null } | null, footer?: { __typename: 'SettingsFooter', copyright?: string | null, text?: string | null, links?: Array<{ __typename: 'SettingsFooterLinks', label?: string | null, href?: string | null } | null> | null } | null } | null } | null> | null } };
+
+export type PagesQueryVariables = Exact<{
+  relativePath: Scalars['String']['input'];
+}>;
+
+
+export type PagesQuery = { __typename?: 'Query', pages: { __typename: 'Pages', id: string, viewAction?: string | null, title: string, slug: string, published?: boolean | null, excerpt?: string | null, body?: any | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks?: Array<{ __typename: 'PagesBlocksBanner', eyebrow?: string | null, title: string, text?: string | null, image?: string | null, buttonLabel?: string | null, buttonLink?: string | null } | { __typename: 'PagesBlocksColumns', title: string, columns?: number | null, items?: Array<{ __typename: 'PagesBlocksColumnsItems', title?: string | null, text?: string | null, image?: string | null, linkLabel?: string | null, link?: string | null } | null> | null } | { __typename: 'PagesBlocksSlider', title: string, slides?: Array<{ __typename: 'PagesBlocksSliderSlides', title?: string | null, text?: string | null, image?: string | null, link?: string | null } | null> | null } | { __typename: 'PagesBlocksContactForm', title: string, intro?: string | null, form: string } | { __typename: 'PagesBlocksRichText', content?: any | null } | null> | null } };
+
+export type PagesConnectionQueryVariables = Exact<{
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<PagesFilter>;
+}>;
+
+
+export type PagesConnectionQuery = { __typename?: 'Query', pagesConnection: { __typename?: 'PagesConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'PagesConnectionEdges', cursor: string, node?: { __typename: 'Pages', id: string, viewAction?: string | null, title: string, slug: string, published?: boolean | null, excerpt?: string | null, body?: any | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks?: Array<{ __typename: 'PagesBlocksBanner', eyebrow?: string | null, title: string, text?: string | null, image?: string | null, buttonLabel?: string | null, buttonLink?: string | null } | { __typename: 'PagesBlocksColumns', title: string, columns?: number | null, items?: Array<{ __typename: 'PagesBlocksColumnsItems', title?: string | null, text?: string | null, image?: string | null, linkLabel?: string | null, link?: string | null } | null> | null } | { __typename: 'PagesBlocksSlider', title: string, slides?: Array<{ __typename: 'PagesBlocksSliderSlides', title?: string | null, text?: string | null, image?: string | null, link?: string | null } | null> | null } | { __typename: 'PagesBlocksContactForm', title: string, intro?: string | null, form: string } | { __typename: 'PagesBlocksRichText', content?: any | null } | null> | null } | null } | null> | null } };
+
+export type DraftsQueryVariables = Exact<{
+  relativePath: Scalars['String']['input'];
+}>;
+
+
+export type DraftsQuery = { __typename?: 'Query', drafts: { __typename: 'Drafts', id: string, previewAction?: string | null, title: string, slug: string, published?: boolean | null, excerpt?: string | null, body?: any | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks?: Array<{ __typename: 'DraftsBlocksBanner', eyebrow?: string | null, title: string, text?: string | null, image?: string | null, buttonLabel?: string | null, buttonLink?: string | null } | { __typename: 'DraftsBlocksColumns', title: string, columns?: number | null, items?: Array<{ __typename: 'DraftsBlocksColumnsItems', title?: string | null, text?: string | null, image?: string | null, linkLabel?: string | null, link?: string | null } | null> | null } | { __typename: 'DraftsBlocksSlider', title: string, slides?: Array<{ __typename: 'DraftsBlocksSliderSlides', title?: string | null, text?: string | null, image?: string | null, link?: string | null } | null> | null } | { __typename: 'DraftsBlocksContactForm', title: string, intro?: string | null, form: string } | { __typename: 'DraftsBlocksRichText', content?: any | null } | null> | null } };
+
+export type DraftsConnectionQueryVariables = Exact<{
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<DraftsFilter>;
+}>;
+
+
+export type DraftsConnectionQuery = { __typename?: 'Query', draftsConnection: { __typename?: 'DraftsConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'DraftsConnectionEdges', cursor: string, node?: { __typename: 'Drafts', id: string, previewAction?: string | null, title: string, slug: string, published?: boolean | null, excerpt?: string | null, body?: any | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks?: Array<{ __typename: 'DraftsBlocksBanner', eyebrow?: string | null, title: string, text?: string | null, image?: string | null, buttonLabel?: string | null, buttonLink?: string | null } | { __typename: 'DraftsBlocksColumns', title: string, columns?: number | null, items?: Array<{ __typename: 'DraftsBlocksColumnsItems', title?: string | null, text?: string | null, image?: string | null, linkLabel?: string | null, link?: string | null } | null> | null } | { __typename: 'DraftsBlocksSlider', title: string, slides?: Array<{ __typename: 'DraftsBlocksSliderSlides', title?: string | null, text?: string | null, image?: string | null, link?: string | null } | null> | null } | { __typename: 'DraftsBlocksContactForm', title: string, intro?: string | null, form: string } | { __typename: 'DraftsBlocksRichText', content?: any | null } | null> | null } | null } | null> | null } };
+
+export type FormsQueryVariables = Exact<{
+  relativePath: Scalars['String']['input'];
+}>;
+
+
+export type FormsQuery = { __typename?: 'Query', forms: { __typename: 'Forms', id: string, name: string, recipient: string, subject?: string | null, mailgunDomain?: string | null, mailgunApiUrl?: string | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, fields?: Array<{ __typename: 'FormsFields', name: string, label: string, type?: string | null, required?: boolean | null } | null> | null } };
+
+export type FormsConnectionQueryVariables = Exact<{
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<FormsFilter>;
+}>;
+
+
+export type FormsConnectionQuery = { __typename?: 'Query', formsConnection: { __typename?: 'FormsConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'FormsConnectionEdges', cursor: string, node?: { __typename: 'Forms', id: string, name: string, recipient: string, subject?: string | null, mailgunDomain?: string | null, mailgunApiUrl?: string | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, fields?: Array<{ __typename: 'FormsFields', name: string, label: string, type?: string | null, required?: boolean | null } | null> | null } | null } | null> | null } };
 
 export type PostsQueryVariables = Exact<{
   relativePath: Scalars['String']['input'];
 }>;
 
 
-export type PostsQuery = { __typename?: 'Query', posts: { __typename: 'Posts', id: string, title: string, excerpt?: string | null, date?: string | null, image?: string | null, category?: string | null, body?: any | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
+export type PostsQuery = { __typename?: 'Query', posts: { __typename: 'Posts', id: string, viewAction?: string | null, title: string, excerpt?: string | null, date?: string | null, image?: string | null, category?: string | null, published?: boolean | null, body?: any | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
 
 export type PostsConnectionQueryVariables = Exact<{
   before?: InputMaybe<Scalars['String']['input']>;
@@ -321,19 +1144,395 @@ export type PostsConnectionQueryVariables = Exact<{
 }>;
 
 
-export type PostsConnectionQuery = { __typename?: 'Query', postsConnection: { __typename?: 'PostsConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'PostsConnectionEdges', cursor: string, node?: { __typename: 'Posts', id: string, title: string, excerpt?: string | null, date?: string | null, image?: string | null, category?: string | null, body?: any | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
+export type PostsConnectionQuery = { __typename?: 'Query', postsConnection: { __typename?: 'PostsConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'PostsConnectionEdges', cursor: string, node?: { __typename: 'Posts', id: string, viewAction?: string | null, title: string, excerpt?: string | null, date?: string | null, image?: string | null, category?: string | null, published?: boolean | null, body?: any | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
 
+export const SettingsPartsFragmentDoc = gql`
+    fragment SettingsParts on Settings {
+  __typename
+  header {
+    __typename
+    siteName
+    logo
+    menu {
+      __typename
+      label
+      href
+    }
+  }
+  footer {
+    __typename
+    copyright
+    text
+    links {
+      __typename
+      label
+      href
+    }
+  }
+}
+    `;
+export const PagesPartsFragmentDoc = gql`
+    fragment PagesParts on Pages {
+  __typename
+  viewAction
+  title
+  slug
+  published
+  excerpt
+  blocks {
+    __typename
+    ... on PagesBlocksBanner {
+      eyebrow
+      title
+      text
+      image
+      buttonLabel
+      buttonLink
+    }
+    ... on PagesBlocksColumns {
+      title
+      columns
+      items {
+        __typename
+        title
+        text
+        image
+        linkLabel
+        link
+      }
+    }
+    ... on PagesBlocksSlider {
+      title
+      slides {
+        __typename
+        title
+        text
+        image
+        link
+      }
+    }
+    ... on PagesBlocksContactForm {
+      title
+      intro
+      form
+    }
+    ... on PagesBlocksRichText {
+      content
+    }
+  }
+  body
+}
+    `;
+export const DraftsPartsFragmentDoc = gql`
+    fragment DraftsParts on Drafts {
+  __typename
+  previewAction
+  title
+  slug
+  published
+  excerpt
+  blocks {
+    __typename
+    ... on DraftsBlocksBanner {
+      eyebrow
+      title
+      text
+      image
+      buttonLabel
+      buttonLink
+    }
+    ... on DraftsBlocksColumns {
+      title
+      columns
+      items {
+        __typename
+        title
+        text
+        image
+        linkLabel
+        link
+      }
+    }
+    ... on DraftsBlocksSlider {
+      title
+      slides {
+        __typename
+        title
+        text
+        image
+        link
+      }
+    }
+    ... on DraftsBlocksContactForm {
+      title
+      intro
+      form
+    }
+    ... on DraftsBlocksRichText {
+      content
+    }
+  }
+  body
+}
+    `;
+export const FormsPartsFragmentDoc = gql`
+    fragment FormsParts on Forms {
+  __typename
+  name
+  recipient
+  subject
+  mailgunDomain
+  mailgunApiUrl
+  fields {
+    __typename
+    name
+    label
+    type
+    required
+  }
+}
+    `;
 export const PostsPartsFragmentDoc = gql`
     fragment PostsParts on Posts {
   __typename
+  viewAction
   title
   excerpt
   date
   image
   category
+  published
   body
 }
     `;
+export const SettingsDocument = gql`
+    query settings($relativePath: String!) {
+  settings(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...SettingsParts
+  }
+}
+    ${SettingsPartsFragmentDoc}`;
+export const SettingsConnectionDocument = gql`
+    query settingsConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: SettingsFilter) {
+  settingsConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...SettingsParts
+      }
+    }
+  }
+}
+    ${SettingsPartsFragmentDoc}`;
+export const PagesDocument = gql`
+    query pages($relativePath: String!) {
+  pages(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...PagesParts
+  }
+}
+    ${PagesPartsFragmentDoc}`;
+export const PagesConnectionDocument = gql`
+    query pagesConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: PagesFilter) {
+  pagesConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...PagesParts
+      }
+    }
+  }
+}
+    ${PagesPartsFragmentDoc}`;
+export const DraftsDocument = gql`
+    query drafts($relativePath: String!) {
+  drafts(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...DraftsParts
+  }
+}
+    ${DraftsPartsFragmentDoc}`;
+export const DraftsConnectionDocument = gql`
+    query draftsConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: DraftsFilter) {
+  draftsConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...DraftsParts
+      }
+    }
+  }
+}
+    ${DraftsPartsFragmentDoc}`;
+export const FormsDocument = gql`
+    query forms($relativePath: String!) {
+  forms(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...FormsParts
+  }
+}
+    ${FormsPartsFragmentDoc}`;
+export const FormsConnectionDocument = gql`
+    query formsConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: FormsFilter) {
+  formsConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...FormsParts
+      }
+    }
+  }
+}
+    ${FormsPartsFragmentDoc}`;
 export const PostsDocument = gql`
     query posts($relativePath: String!) {
   posts(relativePath: $relativePath) {
@@ -394,7 +1593,31 @@ export const PostsConnectionDocument = gql`
 export type Requester<C= {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) => Promise<R>
   export function getSdk<C>(requester: Requester<C>) {
     return {
-      posts(variables: PostsQueryVariables, options?: C): Promise<{data: PostsQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PostsQueryVariables, query: string}> {
+      settings(variables: SettingsQueryVariables, options?: C): Promise<{data: SettingsQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: SettingsQueryVariables, query: string}> {
+        return requester<{data: SettingsQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: SettingsQueryVariables, query: string}, SettingsQueryVariables>(SettingsDocument, variables, options);
+      },
+    settingsConnection(variables?: SettingsConnectionQueryVariables, options?: C): Promise<{data: SettingsConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: SettingsConnectionQueryVariables, query: string}> {
+        return requester<{data: SettingsConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: SettingsConnectionQueryVariables, query: string}, SettingsConnectionQueryVariables>(SettingsConnectionDocument, variables, options);
+      },
+    pages(variables: PagesQueryVariables, options?: C): Promise<{data: PagesQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PagesQueryVariables, query: string}> {
+        return requester<{data: PagesQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PagesQueryVariables, query: string}, PagesQueryVariables>(PagesDocument, variables, options);
+      },
+    pagesConnection(variables?: PagesConnectionQueryVariables, options?: C): Promise<{data: PagesConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PagesConnectionQueryVariables, query: string}> {
+        return requester<{data: PagesConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PagesConnectionQueryVariables, query: string}, PagesConnectionQueryVariables>(PagesConnectionDocument, variables, options);
+      },
+    drafts(variables: DraftsQueryVariables, options?: C): Promise<{data: DraftsQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: DraftsQueryVariables, query: string}> {
+        return requester<{data: DraftsQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: DraftsQueryVariables, query: string}, DraftsQueryVariables>(DraftsDocument, variables, options);
+      },
+    draftsConnection(variables?: DraftsConnectionQueryVariables, options?: C): Promise<{data: DraftsConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: DraftsConnectionQueryVariables, query: string}> {
+        return requester<{data: DraftsConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: DraftsConnectionQueryVariables, query: string}, DraftsConnectionQueryVariables>(DraftsConnectionDocument, variables, options);
+      },
+    forms(variables: FormsQueryVariables, options?: C): Promise<{data: FormsQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: FormsQueryVariables, query: string}> {
+        return requester<{data: FormsQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: FormsQueryVariables, query: string}, FormsQueryVariables>(FormsDocument, variables, options);
+      },
+    formsConnection(variables?: FormsConnectionQueryVariables, options?: C): Promise<{data: FormsConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: FormsConnectionQueryVariables, query: string}> {
+        return requester<{data: FormsConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: FormsConnectionQueryVariables, query: string}, FormsConnectionQueryVariables>(FormsConnectionDocument, variables, options);
+      },
+    posts(variables: PostsQueryVariables, options?: C): Promise<{data: PostsQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PostsQueryVariables, query: string}> {
         return requester<{data: PostsQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PostsQueryVariables, query: string}, PostsQueryVariables>(PostsDocument, variables, options);
       },
     postsConnection(variables?: PostsConnectionQueryVariables, options?: C): Promise<{data: PostsConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PostsConnectionQueryVariables, query: string}> {
@@ -447,7 +1670,7 @@ export const ExperimentalGetTinaClient = () =>
   getSdk(
     generateRequester(
       createClient({
-        url: "https://content.tinajs.io/1.6/content//github/main",
+        url: "/api/tina/gql",
         queries,
       })
     )

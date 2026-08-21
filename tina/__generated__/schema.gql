@@ -54,11 +54,23 @@ type Query {
   collections: [Collection!]!
   node(id: String): Node!
   document(collection: String, relativePath: String): DocumentNode!
+  settings(relativePath: String): Settings!
+  settingsConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: SettingsFilter): SettingsConnection!
+  pages(relativePath: String): Pages!
+  pagesConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: PagesFilter): PagesConnection!
+  drafts(relativePath: String): Drafts!
+  draftsConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: DraftsFilter): DraftsConnection!
+  forms(relativePath: String): Forms!
+  formsConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: FormsFilter): FormsConnection!
   posts(relativePath: String): Posts!
   postsConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: PostsFilter): PostsConnection!
 }
 
 input DocumentFilter {
+  settings: SettingsFilter
+  pages: PagesFilter
+  drafts: DraftsFilter
+  forms: FormsFilter
   posts: PostsFilter
 }
 
@@ -85,15 +97,33 @@ type Collection {
   documents(before: String, after: String, first: Float, last: Float, sort: String, filter: DocumentFilter, folder: String): DocumentConnection!
 }
 
-union DocumentNode = Posts | Folder
+union DocumentNode = Settings | Pages | Drafts | Forms | Posts | Folder
 
-type Posts implements Node & Document {
-  title: String!
-  excerpt: String
-  date: String
-  image: String
-  category: String
-  body: JSON
+type SettingsHeaderMenu {
+  label: String!
+  href: String!
+}
+
+type SettingsHeader {
+  siteName: String!
+  logo: String
+  menu: [SettingsHeaderMenu]
+}
+
+type SettingsFooterLinks {
+  label: String
+  href: String
+}
+
+type SettingsFooter {
+  copyright: String
+  text: String
+  links: [SettingsFooterLinks]
+}
+
+type Settings implements Node & Document {
+  header: SettingsHeader
+  footer: SettingsFooter
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
@@ -106,19 +136,165 @@ input StringFilter {
   in: [String]
 }
 
-input DatetimeFilter {
-  after: String
-  before: String
-  eq: String
-  exists: Boolean
-  in: [String]
-}
-
 input ImageFilter {
   startsWith: String
   eq: String
   exists: Boolean
   in: [String]
+}
+
+input SettingsHeaderMenuFilter {
+  label: StringFilter
+  href: StringFilter
+}
+
+input SettingsHeaderFilter {
+  siteName: StringFilter
+  logo: ImageFilter
+  menu: SettingsHeaderMenuFilter
+}
+
+input SettingsFooterLinksFilter {
+  label: StringFilter
+  href: StringFilter
+}
+
+input SettingsFooterFilter {
+  copyright: StringFilter
+  text: StringFilter
+  links: SettingsFooterLinksFilter
+}
+
+input SettingsFilter {
+  header: SettingsHeaderFilter
+  footer: SettingsFooterFilter
+}
+
+type SettingsConnectionEdges {
+  cursor: String!
+  node: Settings
+}
+
+type SettingsConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [SettingsConnectionEdges]
+}
+
+type PagesBlocksBanner {
+  eyebrow: String
+  title: String!
+  text: String
+  image: String
+  buttonLabel: String
+  buttonLink: String
+}
+
+type PagesBlocksColumnsItems {
+  title: String
+  text: String
+  image: String
+  linkLabel: String
+  link: String
+}
+
+type PagesBlocksColumns {
+  title: String!
+  columns: Float
+  items: [PagesBlocksColumnsItems]
+}
+
+type PagesBlocksSliderSlides {
+  title: String
+  text: String
+  image: String
+  link: String
+}
+
+type PagesBlocksSlider {
+  title: String!
+  slides: [PagesBlocksSliderSlides]
+}
+
+type PagesBlocksContactForm {
+  title: String!
+  intro: String
+  form: String!
+}
+
+type PagesBlocksRichText {
+  content: JSON
+}
+
+union PagesBlocks = PagesBlocksBanner | PagesBlocksColumns | PagesBlocksSlider | PagesBlocksContactForm | PagesBlocksRichText
+
+type Pages implements Node & Document {
+  viewAction: String
+  title: String!
+  slug: String!
+  published: Boolean
+  excerpt: String
+  blocks: [PagesBlocks]
+  body: JSON
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input BooleanFilter {
+  eq: Boolean
+  exists: Boolean
+}
+
+input PagesBlocksBannerFilter {
+  eyebrow: StringFilter
+  title: StringFilter
+  text: StringFilter
+  image: ImageFilter
+  buttonLabel: StringFilter
+  buttonLink: StringFilter
+}
+
+input NumberFilter {
+  lt: Float
+  lte: Float
+  gte: Float
+  gt: Float
+  eq: Float
+  exists: Boolean
+  in: [Float]
+}
+
+input PagesBlocksColumnsItemsFilter {
+  title: StringFilter
+  text: StringFilter
+  image: ImageFilter
+  linkLabel: StringFilter
+  link: StringFilter
+}
+
+input PagesBlocksColumnsFilter {
+  title: StringFilter
+  columns: NumberFilter
+  items: PagesBlocksColumnsItemsFilter
+}
+
+input PagesBlocksSliderSlidesFilter {
+  title: StringFilter
+  text: StringFilter
+  image: ImageFilter
+  link: StringFilter
+}
+
+input PagesBlocksSliderFilter {
+  title: StringFilter
+  slides: PagesBlocksSliderSlidesFilter
+}
+
+input PagesBlocksContactFormFilter {
+  title: StringFilter
+  intro: StringFilter
+  form: StringFilter
 }
 
 input RichTextFilter {
@@ -127,12 +303,249 @@ input RichTextFilter {
   exists: Boolean
 }
 
+input PagesBlocksRichTextFilter {
+  content: RichTextFilter
+}
+
+input PagesBlocksFilter {
+  banner: PagesBlocksBannerFilter
+  columns: PagesBlocksColumnsFilter
+  slider: PagesBlocksSliderFilter
+  contactForm: PagesBlocksContactFormFilter
+  richText: PagesBlocksRichTextFilter
+}
+
+input PagesFilter {
+  viewAction: StringFilter
+  title: StringFilter
+  slug: StringFilter
+  published: BooleanFilter
+  excerpt: StringFilter
+  blocks: PagesBlocksFilter
+  body: RichTextFilter
+}
+
+type PagesConnectionEdges {
+  cursor: String!
+  node: Pages
+}
+
+type PagesConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [PagesConnectionEdges]
+}
+
+type DraftsBlocksBanner {
+  eyebrow: String
+  title: String!
+  text: String
+  image: String
+  buttonLabel: String
+  buttonLink: String
+}
+
+type DraftsBlocksColumnsItems {
+  title: String
+  text: String
+  image: String
+  linkLabel: String
+  link: String
+}
+
+type DraftsBlocksColumns {
+  title: String!
+  columns: Float
+  items: [DraftsBlocksColumnsItems]
+}
+
+type DraftsBlocksSliderSlides {
+  title: String
+  text: String
+  image: String
+  link: String
+}
+
+type DraftsBlocksSlider {
+  title: String!
+  slides: [DraftsBlocksSliderSlides]
+}
+
+type DraftsBlocksContactForm {
+  title: String!
+  intro: String
+  form: String!
+}
+
+type DraftsBlocksRichText {
+  content: JSON
+}
+
+union DraftsBlocks = DraftsBlocksBanner | DraftsBlocksColumns | DraftsBlocksSlider | DraftsBlocksContactForm | DraftsBlocksRichText
+
+type Drafts implements Node & Document {
+  previewAction: String
+  title: String!
+  slug: String!
+  published: Boolean
+  excerpt: String
+  blocks: [DraftsBlocks]
+  body: JSON
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input DraftsBlocksBannerFilter {
+  eyebrow: StringFilter
+  title: StringFilter
+  text: StringFilter
+  image: ImageFilter
+  buttonLabel: StringFilter
+  buttonLink: StringFilter
+}
+
+input DraftsBlocksColumnsItemsFilter {
+  title: StringFilter
+  text: StringFilter
+  image: ImageFilter
+  linkLabel: StringFilter
+  link: StringFilter
+}
+
+input DraftsBlocksColumnsFilter {
+  title: StringFilter
+  columns: NumberFilter
+  items: DraftsBlocksColumnsItemsFilter
+}
+
+input DraftsBlocksSliderSlidesFilter {
+  title: StringFilter
+  text: StringFilter
+  image: ImageFilter
+  link: StringFilter
+}
+
+input DraftsBlocksSliderFilter {
+  title: StringFilter
+  slides: DraftsBlocksSliderSlidesFilter
+}
+
+input DraftsBlocksContactFormFilter {
+  title: StringFilter
+  intro: StringFilter
+  form: StringFilter
+}
+
+input DraftsBlocksRichTextFilter {
+  content: RichTextFilter
+}
+
+input DraftsBlocksFilter {
+  banner: DraftsBlocksBannerFilter
+  columns: DraftsBlocksColumnsFilter
+  slider: DraftsBlocksSliderFilter
+  contactForm: DraftsBlocksContactFormFilter
+  richText: DraftsBlocksRichTextFilter
+}
+
+input DraftsFilter {
+  previewAction: StringFilter
+  title: StringFilter
+  slug: StringFilter
+  published: BooleanFilter
+  excerpt: StringFilter
+  blocks: DraftsBlocksFilter
+  body: RichTextFilter
+}
+
+type DraftsConnectionEdges {
+  cursor: String!
+  node: Drafts
+}
+
+type DraftsConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [DraftsConnectionEdges]
+}
+
+type FormsFields {
+  name: String!
+  label: String!
+  type: String
+  required: Boolean
+}
+
+type Forms implements Node & Document {
+  name: String!
+  recipient: String!
+  subject: String
+  mailgunDomain: String
+  mailgunApiUrl: String
+  fields: [FormsFields]
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input FormsFieldsFilter {
+  name: StringFilter
+  label: StringFilter
+  type: StringFilter
+  required: BooleanFilter
+}
+
+input FormsFilter {
+  name: StringFilter
+  recipient: StringFilter
+  subject: StringFilter
+  mailgunDomain: StringFilter
+  mailgunApiUrl: StringFilter
+  fields: FormsFieldsFilter
+}
+
+type FormsConnectionEdges {
+  cursor: String!
+  node: Forms
+}
+
+type FormsConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [FormsConnectionEdges]
+}
+
+type Posts implements Node & Document {
+  viewAction: String
+  title: String!
+  excerpt: String
+  date: String
+  image: String
+  category: String
+  published: Boolean
+  body: JSON
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input DatetimeFilter {
+  after: String
+  before: String
+  eq: String
+  exists: Boolean
+  in: [String]
+}
+
 input PostsFilter {
+  viewAction: StringFilter
   title: StringFilter
   excerpt: StringFilter
   date: DatetimeFilter
   image: ImageFilter
   category: StringFilter
+  published: BooleanFilter
   body: RichTextFilter
 }
 
@@ -153,25 +566,212 @@ type Mutation {
   deleteDocument(collection: String, relativePath: String!): DocumentNode!
   createDocument(collection: String, relativePath: String!, params: DocumentMutation!): DocumentNode!
   createFolder(collection: String, relativePath: String!): DocumentNode!
+  updateSettings(relativePath: String!, params: SettingsMutation!): Settings!
+  createSettings(relativePath: String!, params: SettingsMutation!): Settings!
+  updatePages(relativePath: String!, params: PagesMutation!): Pages!
+  createPages(relativePath: String!, params: PagesMutation!): Pages!
+  updateDrafts(relativePath: String!, params: DraftsMutation!): Drafts!
+  createDrafts(relativePath: String!, params: DraftsMutation!): Drafts!
+  updateForms(relativePath: String!, params: FormsMutation!): Forms!
+  createForms(relativePath: String!, params: FormsMutation!): Forms!
   updatePosts(relativePath: String!, params: PostsMutation!): Posts!
   createPosts(relativePath: String!, params: PostsMutation!): Posts!
 }
 
 input DocumentUpdateMutation {
+  settings: SettingsMutation
+  pages: PagesMutation
+  drafts: DraftsMutation
+  forms: FormsMutation
   posts: PostsMutation
   relativePath: String
 }
 
 input DocumentMutation {
+  settings: SettingsMutation
+  pages: PagesMutation
+  drafts: DraftsMutation
+  forms: FormsMutation
   posts: PostsMutation
 }
 
+input SettingsHeaderMenuMutation {
+  label: String
+  href: String
+}
+
+input SettingsHeaderMutation {
+  siteName: String
+  logo: String
+  menu: [SettingsHeaderMenuMutation]
+}
+
+input SettingsFooterLinksMutation {
+  label: String
+  href: String
+}
+
+input SettingsFooterMutation {
+  copyright: String
+  text: String
+  links: [SettingsFooterLinksMutation]
+}
+
+input SettingsMutation {
+  header: SettingsHeaderMutation
+  footer: SettingsFooterMutation
+}
+
+input PagesBlocksBannerMutation {
+  eyebrow: String
+  title: String
+  text: String
+  image: String
+  buttonLabel: String
+  buttonLink: String
+}
+
+input PagesBlocksColumnsItemsMutation {
+  title: String
+  text: String
+  image: String
+  linkLabel: String
+  link: String
+}
+
+input PagesBlocksColumnsMutation {
+  title: String
+  columns: Float
+  items: [PagesBlocksColumnsItemsMutation]
+}
+
+input PagesBlocksSliderSlidesMutation {
+  title: String
+  text: String
+  image: String
+  link: String
+}
+
+input PagesBlocksSliderMutation {
+  title: String
+  slides: [PagesBlocksSliderSlidesMutation]
+}
+
+input PagesBlocksContactFormMutation {
+  title: String
+  intro: String
+  form: String
+}
+
+input PagesBlocksRichTextMutation {
+  content: JSON
+}
+
+input PagesBlocksMutation {
+  banner: PagesBlocksBannerMutation
+  columns: PagesBlocksColumnsMutation
+  slider: PagesBlocksSliderMutation
+  contactForm: PagesBlocksContactFormMutation
+  richText: PagesBlocksRichTextMutation
+}
+
+input PagesMutation {
+  viewAction: String
+  title: String
+  slug: String
+  published: Boolean
+  excerpt: String
+  blocks: [PagesBlocksMutation]
+  body: JSON
+}
+
+input DraftsBlocksBannerMutation {
+  eyebrow: String
+  title: String
+  text: String
+  image: String
+  buttonLabel: String
+  buttonLink: String
+}
+
+input DraftsBlocksColumnsItemsMutation {
+  title: String
+  text: String
+  image: String
+  linkLabel: String
+  link: String
+}
+
+input DraftsBlocksColumnsMutation {
+  title: String
+  columns: Float
+  items: [DraftsBlocksColumnsItemsMutation]
+}
+
+input DraftsBlocksSliderSlidesMutation {
+  title: String
+  text: String
+  image: String
+  link: String
+}
+
+input DraftsBlocksSliderMutation {
+  title: String
+  slides: [DraftsBlocksSliderSlidesMutation]
+}
+
+input DraftsBlocksContactFormMutation {
+  title: String
+  intro: String
+  form: String
+}
+
+input DraftsBlocksRichTextMutation {
+  content: JSON
+}
+
+input DraftsBlocksMutation {
+  banner: DraftsBlocksBannerMutation
+  columns: DraftsBlocksColumnsMutation
+  slider: DraftsBlocksSliderMutation
+  contactForm: DraftsBlocksContactFormMutation
+  richText: DraftsBlocksRichTextMutation
+}
+
+input DraftsMutation {
+  previewAction: String
+  title: String
+  slug: String
+  published: Boolean
+  excerpt: String
+  blocks: [DraftsBlocksMutation]
+  body: JSON
+}
+
+input FormsFieldsMutation {
+  name: String
+  label: String
+  type: String
+  required: Boolean
+}
+
+input FormsMutation {
+  name: String
+  recipient: String
+  subject: String
+  mailgunDomain: String
+  mailgunApiUrl: String
+  fields: [FormsFieldsMutation]
+}
+
 input PostsMutation {
+  viewAction: String
   title: String
   excerpt: String
   date: String
   image: String
   category: String
+  published: Boolean
   body: JSON
 }
 

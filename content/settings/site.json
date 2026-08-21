@@ -1,0 +1,30 @@
+{
+  "header": {
+    "siteName": "Tina Test",
+    "logo": "/uploads/logo.svg",
+    "menu": [
+      {
+        "label": "Acasă",
+        "href": "/"
+      },
+      {
+        "label": "Blog",
+        "href": "/blog"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ]
+  },
+  "footer": {
+    "copyright": "© 2026 Tina Test",
+    "text": "Maecenas eget magna in mi egestas tempus ultricies vel mi. Sed lacus purus, venenatis a maximus sed, interdum eget justo. ",
+    "links": [
+      {
+        "label": "Termeni",
+        "href": "/termeni"
+      }
+    ]
+  }
+}

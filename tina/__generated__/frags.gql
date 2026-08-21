@@ -1,9 +1,153 @@
+fragment SettingsParts on Settings {
+  __typename
+  header {
+    __typename
+    siteName
+    logo
+    menu {
+      __typename
+      label
+      href
+    }
+  }
+  footer {
+    __typename
+    copyright
+    text
+    links {
+      __typename
+      label
+      href
+    }
+  }
+}
+
+fragment PagesParts on Pages {
+  __typename
+  viewAction
+  title
+  slug
+  published
+  excerpt
+  blocks {
+    __typename
+    ... on PagesBlocksBanner {
+      eyebrow
+      title
+      text
+      image
+      buttonLabel
+      buttonLink
+    }
+    ... on PagesBlocksColumns {
+      title
+      columns
+      items {
+        __typename
+        title
+        text
+        image
+        linkLabel
+        link
+      }
+    }
+    ... on PagesBlocksSlider {
+      title
+      slides {
+        __typename
+        title
+        text
+        image
+        link
+      }
+    }
+    ... on PagesBlocksContactForm {
+      title
+      intro
+      form
+    }
+    ... on PagesBlocksRichText {
+      content
+    }
+  }
+  body
+}
+
+fragment DraftsParts on Drafts {
+  __typename
+  previewAction
+  title
+  slug
+  published
+  excerpt
+  blocks {
+    __typename
+    ... on DraftsBlocksBanner {
+      eyebrow
+      title
+      text
+      image
+      buttonLabel
+      buttonLink
+    }
+    ... on DraftsBlocksColumns {
+      title
+      columns
+      items {
+        __typename
+        title
+        text
+        image
+        linkLabel
+        link
+      }
+    }
+    ... on DraftsBlocksSlider {
+      title
+      slides {
+        __typename
+        title
+        text
+        image
+        link
+      }
+    }
+    ... on DraftsBlocksContactForm {
+      title
+      intro
+      form
+    }
+    ... on DraftsBlocksRichText {
+      content
+    }
+  }
+  body
+}
+
+fragment FormsParts on Forms {
+  __typename
+  name
+  recipient
+  subject
+  mailgunDomain
+  mailgunApiUrl
+  fields {
+    __typename
+    name
+    label
+    type
+    required
+  }
+}
+
 fragment PostsParts on Posts {
   __typename
+  viewAction
   title
   excerpt
   date
   image
   category
+  published
   body
 }

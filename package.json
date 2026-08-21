@@ -10,15 +10,15 @@
   },
   "dependencies": {
     "@tinacms/cli": "^1.6.2",
-    "@tinacms/datalayer": "^2.0.21",
-    "gray-matter": "^4.0.3",
+    "@tinacms/datalayer": "^2.0.29",
     "next": "14.2.3",
     "react": "^18",
     "react-dom": "^18",
+    "swiper": "^14.1.0",
     "tinacms": "^2.2.3"
   },
   "devDependencies": {
-    "@types/node": "^20.19.41",
+    "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "typescript": "^5"
